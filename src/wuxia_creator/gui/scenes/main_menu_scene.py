@@ -127,7 +127,7 @@ class MainMenuScene(Scene):
                     print("无法开始战斗:角色不足")
             
             elif event.ui_element == self.inventory_button:
-                self.switch_scene('inventory')
+                self.switch_scene('inventory', previous_scene='main')
             
             elif event.ui_element == self.save_button:
                 self._save_game()
