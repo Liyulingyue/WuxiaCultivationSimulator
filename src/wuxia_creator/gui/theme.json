@@ -1,0 +1,95 @@
+{
+  "defaults": {
+    "colours": {
+      "normal_bg": "#3A2F28",
+      "hovered_bg": "#4A3F38",
+      "disabled_bg": "#2A2520",
+      "selected_bg": "#5A4A3A",
+      "dark_bg": "#2A1F18",
+      "normal_text": "#E8DCC8",
+      "hovered_text": "#FFFFFF",
+      "selected_text": "#FFE4B5",
+      "disabled_text": "#6d6560",
+      "link_text": "#D4A574",
+      "link_hover": "#E4B584",
+      "link_selected": "#C49564",
+      "text_shadow": "#1A1410",
+      "normal_border": "#8B7355",
+      "hovered_border": "#A0826A",
+      "disabled_border": "#5A4A3A",
+      "selected_border": "#D4A574",
+      "active_border": "#D4A574",
+      "filled_bar": "#D4A574",
+      "unfilled_bar": "#4A3F38"
+    },
+    "font": {
+      "name": "simhei",
+      "size": "14",
+      "bold": "0",
+      "italic": "0",
+      "regular_path": "C:\\Windows\\Fonts\\simhei.ttf",
+      "bold_path": "C:\\Windows\\Fonts\\simhei.ttf"
+    },
+    "misc": {
+      "shape_corner_radius": "4",
+      "border_width": "2",
+      "shadow_width": "3"
+    }
+  },
+  "button": {
+    "colours": {
+      "normal_bg": "#4A3F38",
+      "hovered_bg": "#5A4F48",
+      "selected_bg": "#6A5F58",
+      "normal_text": "#E8DCC8",
+      "hovered_text": "#FFE4B5",
+      "normal_border": "#8B7355",
+      "hovered_border": "#A0826A"
+    },
+    "font": {
+      "name": "simhei",
+      "size": "16",
+      "bold": "1",
+      "regular_path": "C:\\Windows\\Fonts\\simhei.ttf",
+      "bold_path": "C:\\Windows\\Fonts\\simhei.ttf"
+    },
+    "misc": {
+      "shape_corner_radius": "8",
+      "border_width": "2"
+    }
+  },
+  "text_box": {
+    "colours": {
+      "dark_bg": "#2A1F18",
+      "normal_text": "#E8DCC8",
+      "normal_border": "#8B7355"
+    },
+    "font": {
+      "name": "simhei",
+      "size": "14",
+      "regular_path": "C:\\Windows\\Fonts\\simhei.ttf"
+    }
+  },
+  "label": {
+    "colours": {
+      "normal_text": "#FFE4B5"
+    },
+    "font": {
+      "name": "simhei",
+      "size": "18",
+      "bold": "1",
+      "regular_path": "C:\\Windows\\Fonts\\simhei.ttf",
+      "bold_path": "C:\\Windows\\Fonts\\simhei.ttf"
+    }
+  },
+  "panel": {
+    "colours": {
+      "dark_bg": "#3A2F2880",
+      "normal_border": "#8B7355"
+    },
+    "misc": {
+      "shape_corner_radius": "10",
+      "border_width": "2"
+    }
+  }
+}

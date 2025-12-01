@@ -1,0 +1,74 @@
+{
+  "chapter_id": "opening_chapter",
+  "chapter_name": "开场章节",
+  "description": "游戏开场剧情,介绍世界观和主角背景",
+  "dialogues": [
+    {
+      "id": "opening_story",
+      "speaker": "旁白",
+      "text": "逍遥谷,隐于深山之中的世外桃源。这里山清水秀,灵气充沛,是修习武学的绝佳之地。",
+      "auto_next": "opening_story_2"
+    },
+    {
+      "id": "opening_story_2",
+      "speaker": "旁白",
+      "text": "你名为谷月轩,是逍遥谷掌门逍遥子座下大弟子。虽资质平平,却凭借勤奋刻苦,得师父器重。",
+      "auto_next": "opening_story_3"
+    },
+    {
+      "id": "opening_story_3",
+      "speaker": "旁白",
+      "text": "今日清晨,你如往常般在练武场晨练。忽见师父逍遥子信步而来...",
+      "auto_next": "opening_master_greeting"
+    },
+    {
+      "id": "opening_master_greeting",
+      "speaker": "逍遥子",
+      "text": "月轩,为师观你晨练已久,拳法招式颇有进境。看来这些年的修炼没有白费啊。",
+      "choices": [
+        {
+          "text": "多谢师父教诲,弟子不敢懈怠。",
+          "next_dialogue_id": "opening_master_teaching",
+          "effects": {
+            "relationship_master": 5
+          }
+        },
+        {
+          "text": "弟子资质愚钝,还需师父多加指点。",
+          "next_dialogue_id": "opening_master_teaching",
+          "effects": {
+            "relationship_master": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening_master_teaching",
+      "speaker": "逍遥子",
+      "text": "你已在谷中修行多年,武学根基已成。今后你要多注重各方面的修养——不仅要练武,也要习琴棋书画,修身养性。记住,真正的武林高手,不仅武功盖世,更需德才兼备。",
+      "choices": [
+        {
+          "text": "弟子谨记师父教诲!",
+          "next_dialogue_id": "opening_start_cultivation",
+          "effects": {
+            "relationship_master": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening_start_cultivation",
+      "speaker": "逍遥子",
+      "text": "好!那么从今日起,你便可以自由安排修行计划了。去吧,为师期待你早日有所成就。",
+      "choices": [
+        {
+          "text": "是,师父!弟子告退。",
+          "next_dialogue_id": null,
+          "effects": {
+            "start_cultivation": true
+          }
+        }
+      ]
+    }
+  ]
+}

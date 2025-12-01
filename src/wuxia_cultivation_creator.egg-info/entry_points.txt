@@ -1,0 +1,2 @@
+[console_scripts]
+wuxia-creator = wuxia_creator.cli:main

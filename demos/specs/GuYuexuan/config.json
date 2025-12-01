@@ -1,0 +1,9 @@
+{
+  "title": "大师兄养成记",
+  "version": "1.0.0",
+  "author": "AI Generated",
+  "description": "扮演《侠客风云传》中的大师兄，从普通弟子成长为一代宗师。",
+  "start_event_id": "game_start",
+  "opening_dialogue_id": "opening_story",
+  "main_scene": "integrated"
+}

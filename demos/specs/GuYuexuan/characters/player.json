@@ -1,0 +1,24 @@
+{
+  "id": "player",
+  "name": "谷月轩",
+  "description": "逍遥谷的大弟子，武功高强但性格木讷，深受师父信任。",
+  "attributes": {
+    "constitution": 15,
+    "spirit": 12,
+    "comprehension": 8,
+    "charm": 6,
+    "fortune": 10,
+    "level": 1,
+    "exp": 0
+  },
+  "skills": ["基础内功", "基础剑法"],
+  "inventory": ["木剑", "布衣"],
+  "relationships": {
+    "master": 80,
+    "second_brother": 60
+  },
+  "custom_data": {
+    "faction": "逍遥谷",
+    "title": "大师兄"
+  }
+}

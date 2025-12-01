@@ -1,0 +1,61 @@
+{
+  "chapter_id": "master_interaction",
+  "chapter_name": "师父互动章节",
+  "description": "与师父逍遥子的日常互动对话",
+  "dialogues": [
+    {
+      "id": "morning_greeting",
+      "speaker": "逍遥子",
+      "text": "大师兄,今日修炼如何?为师看你气色不错,内力又有精进啊。",
+      "choices": [
+        {
+          "text": "弟子愚钝,还需继续努力。",
+          "next_dialogue_id": "master_encourage",
+          "effects": {
+            "relationship_master": 5
+          }
+        },
+        {
+          "text": "多谢师父关心,弟子会勤加修炼。",
+          "next_dialogue_id": "master_task",
+          "effects": {
+            "relationship_master": 3
+          }
+        },
+        {
+          "text": "师父,弟子想下山历练。",
+          "next_dialogue_id": "master_refuse",
+          "effects": {
+            "relationship_master": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "master_encourage",
+      "speaker": "逍遥子",
+      "text": "哈哈,大师兄你太谦虚了。你的根骨虽不及二师弟,但胜在踏实稳重。继续努力,假以时日必成大器。",
+      "auto_next": null
+    },
+    {
+      "id": "master_task",
+      "speaker": "逍遥子",
+      "text": "嗯,为师正好有件事要交代你。近日山下有恶人作乱,你去处理一下,也算是历练。",
+      "choices": [
+        {
+          "text": "弟子遵命!",
+          "next_dialogue_id": null,
+          "effects": {
+            "quest_start": "bandit_trouble"
+          }
+        }
+      ]
+    },
+    {
+      "id": "master_refuse",
+      "speaker": "逍遥子",
+      "text": "下山历练?你武功尚未大成,现在下山恐怕凶多吉少。再修炼几年吧。",
+      "auto_next": null
+    }
+  ]
+}

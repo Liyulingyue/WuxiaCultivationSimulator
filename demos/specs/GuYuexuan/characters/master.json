@@ -1,0 +1,23 @@
+{
+  "id": "master",
+  "name": "逍遥子",
+  "description": "逍遥谷谷主，武功深不可测，性格洒脱不羁。",
+  "attributes": {
+    "constitution": 50,
+    "spirit": 60,
+    "comprehension": 40,
+    "charm": 35,
+    "fortune": 45,
+    "level": 50,
+    "exp": 0
+  },
+  "skills": ["逍遥心法", "凌波微步", "天山折梅手"],
+  "inventory": [],
+  "relationships": {
+    "player": 80
+  },
+  "custom_data": {
+    "faction": "逍遥谷",
+    "title": "谷主"
+  }
+}
