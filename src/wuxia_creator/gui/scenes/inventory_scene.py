@@ -14,14 +14,16 @@ class InventoryScene(Scene):
     Inventory scene with grid-based item display.
     """
     
-    def __init__(self, game_app):
+    def __init__(self, game_app, previous_scene='main'):
         """
         Initialize the inventory scene.
         
         Args:
             game_app: Reference to the main GameApp
+            previous_scene: The scene to return to when closing inventory
         """
         super().__init__(game_app)
+        self.previous_scene = previous_scene
         
         # Inventory settings
         self.grid_cols = 8
@@ -193,7 +195,7 @@ class InventoryScene(Scene):
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
             # Close button
             if event.ui_element == self.close_button:
-                self.switch_scene('main')
+                self.switch_scene(self.previous_scene)
             
             # Use button
             elif event.ui_element == self.use_button:

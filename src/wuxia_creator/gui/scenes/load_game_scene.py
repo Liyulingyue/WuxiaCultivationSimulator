@@ -111,11 +111,19 @@ class LoadGameScene(Scene):
         
         # 加载按钮
         self.load_button = UIButton(
-            relative_rect=pygame.Rect(980, 620, 200, 50),
+            relative_rect=pygame.Rect(840, 620, 160, 50),
             text="【加载游戏】",
             manager=self.ui_manager
         )
         self.load_button.disable()
+        
+        # 删除按钮
+        self.delete_button = UIButton(
+            relative_rect=pygame.Rect(1020, 620, 160, 50),
+            text="【删除存档】",
+            manager=self.ui_manager
+        )
+        self.delete_button.disable()
     
     def _create_save_button(self, save_info, index, y_pos):
         """创建存档按钮"""
@@ -157,13 +165,66 @@ class LoadGameScene(Scene):
                 if self.selected_save:
                     self._load_selected_save()
             
+            elif event.ui_element == self.delete_button:
+                # 删除选中的存档
+                if self.selected_save:
+                    self._delete_selected_save()
+            
             else:
                 # 检查是否点击了存档按钮
                 for button in self.save_buttons:
                     if event.ui_element == button:
                         self.selected_save = button.save_info
                         self.load_button.enable()
+                        self.delete_button.enable()
                         break
+    
+    def _delete_selected_save(self):
+        """删除选中的存档"""
+        if not self.selected_save:
+            return
+        
+        try:
+            # 删除存档文件
+            save_path = self.selected_save['path']
+            save_path.unlink()
+            print(f"[OK] 已删除存档: {self.selected_save['name']}")
+            
+            # 重新加载存档列表
+            self.save_files.clear()
+            self.selected_save = None
+            
+            # 清除旧UI
+            for button in self.save_buttons:
+                button.kill()
+            self.save_buttons.clear()
+            
+            # 重新加载
+            self._load_save_files()
+            
+            # 重新创建UI
+            if not self.save_files:
+                # 没有存档了
+                self.no_save_label = UILabel(
+                    relative_rect=pygame.Rect(440, 320, 400, 60),
+                    text="暂无存档",
+                    manager=self.ui_manager
+                )
+                self.load_button.disable()
+                self.delete_button.disable()
+            else:
+                # 显示存档列表
+                y_offset = 140
+                for i, save_info in enumerate(self.save_files[:5]):
+                    self._create_save_button(save_info, i, y_offset)
+                    y_offset += 90
+                self.load_button.disable()
+                self.delete_button.disable()
+            
+        except Exception as e:
+            print(f"[ERROR] 删除存档失败: {e}")
+            import traceback
+            traceback.print_exc()
     
     def _load_selected_save(self):
         """加载选中的存档"""

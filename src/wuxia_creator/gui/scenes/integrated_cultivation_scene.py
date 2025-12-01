@@ -400,7 +400,7 @@ class IntegratedCultivationScene(Scene):
             
             # 背包按钮
             elif event.ui_element == self.inventory_btn:
-                self.switch_scene('inventory')
+                self.switch_scene('inventory', previous_scene='integrated')
             
             # 下一时段
             elif event.ui_element == self.next_period_btn:
@@ -494,20 +494,6 @@ class IntegratedCultivationScene(Scene):
             print(f"[OK] 游戏已保存: {save_file.name}")
         except Exception as e:
             print(f"[ERROR] 保存失败: {e}")
-        
-        # 消耗/恢复
-        if cost < 0:
-            self.stamina = min(100, self.stamina - cost)
-            self.energy = min(100, self.energy - cost)
-        else:
-            self.stamina -= cost
-        
-        # 更新UI
-        self.stamina_value.set_text(f"{self.stamina}/100")
-        self.energy_value.set_text(f"{self.energy}/100")
-        
-        # TODO: 提升属性
-        print(f"完成活动: {button.activity_name}")
     
     def _advance_time(self):
         """推进时间"""
