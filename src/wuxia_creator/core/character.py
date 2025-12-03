@@ -15,7 +15,7 @@ class Character:
     id: str                              # 角色ID
     name: str                            # 角色名称
     description: str = ""                # 角色描述
-    attributes: Attributes = field(default_factory=Attributes)  # 角色属性
+    attributes: Optional[Attributes] = None  # 角色属性（从配置加载）
     
     # 当前状态
     current_hp: Optional[int] = None     # 当前生命值
@@ -33,6 +33,10 @@ class Character:
     
     def __post_init__(self):
         """初始化后处理"""
+        # 如果没有提供attributes，抛出错误
+        if self.attributes is None:
+            raise ValueError(f"Character '{self.name}' must have attributes defined in configuration")
+        
         if self.current_hp is None:
             self.current_hp = self.attributes.max_hp
         if self.current_mp is None:
@@ -109,9 +113,16 @@ class Character:
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Character":
         """从字典创建"""
-        attrs_data = data.pop("attributes", {})
-        character = cls(**data)
-        character.attributes = Attributes.from_dict(attrs_data)
+        # 先处理attributes，因为它是必需的
+        attrs_data = data.pop("attributes", None)
+        if attrs_data is None:
+            raise ValueError(f"Character configuration must include 'attributes' field")
+        
+        # 创建Attributes对象
+        attributes = Attributes.from_dict(attrs_data)
+        
+        # 创建Character对象，传入attributes
+        character = cls(attributes=attributes, **data)
         return character
     
     def __str__(self) -> str:

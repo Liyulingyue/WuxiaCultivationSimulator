@@ -18,6 +18,7 @@
   },
   "custom_data": {
     "faction": "逍遥谷",
-    "title": "谷主"
+    "title": "谷主",
+    "portrait": "assets/characters/master.png"
   }
 }

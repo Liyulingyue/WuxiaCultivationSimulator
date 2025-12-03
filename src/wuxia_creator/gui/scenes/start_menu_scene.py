@@ -24,8 +24,25 @@ class StartMenuScene(Scene):
         """
         super().__init__(game_app)
         
+        # 背景图片
+        self.background_image = None
+        self._load_background()
+        
         # UI Elements
         self._create_ui()
+    
+    def _load_background(self):
+        """加载背景图片"""
+        if hasattr(self.game, 'config'):
+            config_dict = self.game.config.__dict__ if hasattr(self.game.config, '__dict__') else {}
+            if 'assets' in config_dict and 'backgrounds' in config_dict['assets']:
+                bg_path = config_dict['assets']['backgrounds'].get('main_menu')
+                if bg_path:
+                    self.background_image = self.game_app.asset_manager.load_image(
+                        bg_path,
+                        size=(self.game_app.window_width, self.game_app.window_height),
+                        create_placeholder=False
+                    )
     
     def _create_ui(self):
         """Create start menu UI elements."""
@@ -145,13 +162,17 @@ class StartMenuScene(Scene):
     
     def render(self, screen: pygame.Surface) -> None:
         """Render the start menu."""
-        # 绘制渐变背景
-        for y in range(self.game_app.window_height):
-            ratio = y / self.game_app.window_height
-            r = int(15 + ratio * 25)
-            g = int(15 + ratio * 20)
-            b = int(30 + ratio * 40)
-            pygame.draw.line(screen, (r, g, b), (0, y), (self.game_app.window_width, y))
+        # 绘制背景
+        if self.background_image:
+            screen.blit(self.background_image, (0, 0))
+        else:
+            # 绘制渐变背景
+            for y in range(self.game_app.window_height):
+                ratio = y / self.game_app.window_height
+                r = int(15 + ratio * 25)
+                g = int(15 + ratio * 20)
+                b = int(30 + ratio * 40)
+                pygame.draw.line(screen, (r, g, b), (0, y), (self.game_app.window_width, y))
         
         # 绘制装饰元素 - 顶部边框
         pygame.draw.rect(

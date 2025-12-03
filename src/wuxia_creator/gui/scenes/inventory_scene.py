@@ -146,7 +146,7 @@ class InventoryScene(Scene):
             # Update info panel
             self.info_name_label.set_text(item['name'])
             self.info_desc_box.set_text(
-                f"<b>{item['name']}</b><br><br>"
+                f"{item['name']}<br><br>"
                 f"数量: {item['count']}<br><br>"
                 f"这是一个 {item['name']}。<br>"
                 f"物品详细描述将在此显示。"

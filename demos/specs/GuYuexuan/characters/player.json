@@ -9,7 +9,35 @@
     "charm": 6,
     "fortune": 10,
     "level": 1,
-    "exp": 0
+    "exp": 0,
+    "hp": 150,
+    "max_hp": 150,
+    "mp": 100,
+    "max_mp": 100,
+    "arm_strength": 100,
+    "leg_strength": 100,
+    "defense_skill": 90,
+    "agility": 95,
+    "straight_power": 90,
+    "boxing": 99,
+    "claw": 85,
+    "sword": 82,
+    "blade": 78,
+    "special_weapon": 70,
+    "hidden_weapon": 75,
+    "music": 100,
+    "chess": 100,
+    "painting": 85,
+    "calligraphy": 82,
+    "medicine": 74,
+    "poison": 100,
+    "weaving": 45,
+    "wine": 100,
+    "tea": 100,
+    "flower": 100,
+    "morality": 100,
+    "attack": 95,
+    "defense": 90
   },
   "skills": ["基础内功", "基础剑法"],
   "inventory": ["木剑", "布衣"],
@@ -19,6 +47,7 @@
   },
   "custom_data": {
     "faction": "逍遥谷",
-    "title": "大师兄"
+    "title": "大师兄",
+    "portrait": "assets/characters/player.png"
   }
 }

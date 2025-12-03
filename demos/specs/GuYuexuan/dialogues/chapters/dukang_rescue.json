@@ -1,0 +1,447 @@
+{
+  "chapter_id": "dukang_rescue",
+  "chapter_name": "杜康村救援",
+  "description": "谷月轩前往杜康村，遇到被围攻的东方未明并将其救下",
+  "dialogues": [
+    {
+      "id": "master_mission_start",
+      "speaker": "逍遥子",
+      "text": "月轩，为师近日得到消息，杜康村有恶徒作乱，欺压良民。你武功已有小成，这次便由你前去处理，也算是对你的历练。",
+      "portrait": "assets/characters/master.png",
+      "background": "assets/backgrounds/xiaoyao_valley.png",
+      "choices": [
+        {
+          "text": "弟子遵命！定不辱师命。",
+          "next_dialogue_id": "master_mission_advice",
+          "effects": {
+            "relationship_master": 5,
+            "quest_start": "dukang_rescue"
+          }
+        },
+        {
+          "text": "师父，弟子恐怕力有不逮...",
+          "next_dialogue_id": "master_mission_encourage",
+          "effects": {
+            "relationship_master": -3,
+            "quest_start": "dukang_rescue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "master_mission_advice",
+      "speaker": "逍遥子",
+      "text": "好！记住，侠之大者，为国为民。不可滥杀无辜，要以德服人。此去路途不远，约莫半日便可抵达。",
+      "portrait": "assets/characters/master.png",
+      "choices": [
+        {
+          "text": "弟子谨记师父教诲！这就出发。",
+          "next_dialogue_id": "journey_start",
+          "effects": {
+            "unloc场景": "dukang_village"
+          }
+        }
+      ]
+    },
+    {
+      "id": "master_mission_encourage",
+      "speaker": "逍遥子",
+      "text": "月轩，为师相信你的实力。这些年你勤学苦练，武功已非昔日可比。况且那些恶徒不过是些市井之徒，不足为惧。",
+      "portrait": "assets/characters/master.png",
+      "auto_next": "master_mission_advice"
+    },
+    {
+      "id": "journey_start",
+      "speaker": "旁白",
+      "text": "你告别师父，收拾行装，踏上了前往杜康村的路途。一路上，你回想着师父的教诲，心中暗暗发誓要不辱使命。",
+      "show_portrait": false,
+      "auto_next": "journey_thinking"
+    },
+    {
+      "id": "journey_thinking",
+      "speaker": "谷月轩",
+      "text": "（心想）师父说要以德服人，不可滥杀...但若那些恶徒冥顽不灵，又该如何是好？",
+      "portrait": "assets/characters/guyuexuan.png",
+      "auto_next": "arrive_dukang"
+    },
+    {
+      "id": "arrive_dukang",
+      "speaker": "旁白",
+      "text": "约莫走了两个时辰，你来到杜康村外。远远地，你听到村口传来打斗声和呼救声！",
+      "show_portrait": false,
+      "background": "assets/backgrounds/dukang_village.png",
+      "auto_next": "see_fight"
+    },
+    {
+      "id": "see_fight",
+      "speaker": "旁白",
+      "text": "只见一名少年被几个凶神恶煞的汉子围在中央，身上已有数处伤口，正在苦苦支撑。",
+      "show_portrait": false,
+      "auto_next": "bandit_threat"
+    },
+    {
+      "id": "bandit_threat",
+      "speaker": "恶徒头目",
+      "text": "小子，识相的就把值钱的东西都交出来，爷爷们就饶你不死！哈哈哈！",
+      "portrait": "assets/characters/bandit_leader.png",
+      "auto_next": "dongfang_resist"
+    },
+    {
+      "id": "dongfang_resist",
+      "speaker": "东方未明",
+      "text": "（咬牙切齿）休想！我东方未明就算是死，也不会向你们这些恶徒屈服！",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "choices": [
+        {
+          "text": "【冲上前】住手！欺负一个少年算什么好汉！",
+          "next_dialogue_id": "direct_confrontation",
+          "effects": {
+            "reputation": 5,
+            "justice": 5
+          }
+        },
+        {
+          "text": "【观察情况】先看清形势，寻找最佳时机出手",
+          "next_dialogue_id": "observe_situation",
+          "conditions": {
+            "intelligence": 30
+          },
+          "effects": {
+            "battle_advantage": true
+          }
+        },
+        {
+          "text": "【大声喝斥】光天化日之下，竟敢行凶！还不住手！",
+          "next_dialogue_id": "intimidate_bandits",
+          "effects": {
+            "威吓成功": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct_confrontation",
+      "speaker": "旁白",
+      "text": "你二话不说，提气轻功一跃而起，落在少年和恶徒之间。逍遥拳势已然摆开！",
+      "show_portrait": false,
+      "auto_next": "bandit_reaction_1"
+    },
+    {
+      "id": "observe_situation",
+      "speaker": "旁白",
+      "text": "你运用师父教的观敌之法，快速判断局势。恶徒有四人，但配合松散，其中一人腿上有旧伤。若从左侧突袭，可一击即溃！",
+      "show_portrait": false,
+      "auto_next": "smart_attack"
+    },
+    {
+      "id": "smart_attack",
+      "speaker": "旁白",
+      "text": "你找准时机，身形如电，一掌击向腿伤的恶徒。他猝不及防，惨叫一声倒地！其他恶徒大惊失色！",
+      "show_portrait": false,
+      "auto_next": "bandit_reaction_1"
+    },
+    {
+      "id": "intimidate_bandits",
+      "speaker": "旁白",
+      "text": "你运气丹田，一声暴喝如惊雷炸响！恶徒们被这突如其来的声势震慑，动作微微一滞。",
+      "show_portrait": false,
+      "auto_next": "bandit_reaction_1"
+    },
+    {
+      "id": "bandit_reaction_1",
+      "speaker": "恶徒头目",
+      "text": "哪里来的小子，敢管我们陕北十三雁的闲事！兄弟们，一起上！",
+      "portrait": "assets/characters/bandit_leader.png",
+      "auto_next": "battle_start"
+    },
+    {
+      "id": "battle_start",
+      "speaker": "旁白",
+      "text": "恶徒们一拥而上！是时候展现你的武功了！",
+      "show_portrait": false,
+      "trigger_battle": {
+        "battle_id": "dukang_bandits",
+        "enemies": [
+          {
+            "id": "bandit_1",
+            "name": "陕北恶徒·甲",
+            "hp": 100,
+            "attack": 20,
+            "defense": 10,
+            "skills": ["乱刀砍"]
+          },
+          {
+            "id": "bandit_2",
+            "name": "陕北恶徒·乙",
+            "hp": 90,
+            "attack": 18,
+            "defense": 8,
+            "skills": ["蛇形刺"]
+          },
+          {
+            "id": "bandit_3",
+            "name": "陕北恶徒·丙",
+            "hp": 95,
+            "attack": 22,
+            "defense": 12,
+            "skills": ["毒针暗器"]
+          },
+          {
+            "id": "bandit_leader",
+            "name": "恶徒头目",
+            "hp": 120,
+            "attack": 25,
+            "defense": 15,
+            "skills": ["狂风刀法", "铁布衫"]
+          }
+        ],
+        "victory_dialogue": "battle_victory",
+        "defeat_dialogue": "battle_defeat"
+      }
+    },
+    {
+      "id": "battle_victory",
+      "speaker": "旁白",
+      "text": "你施展逍遥拳法，拳势如行云流水。不过数合，便将恶徒们尽数击倒在地！",
+      "show_portrait": false,
+      "auto_next": "bandits_flee"
+    },
+    {
+      "id": "bandits_flee",
+      "speaker": "恶徒头目",
+      "text": "（捂着伤口）好小子...今日算你厉害！咱们走着瞧！",
+      "portrait": "assets/characters/bandit_leader.png",
+      "auto_next": "bandits_escape"
+    },
+    {
+      "id": "bandits_escape",
+      "speaker": "旁白",
+      "text": "恶徒们狼狈逃窜。你正要追击，却见那少年已经支撑不住，倒在地上...",
+      "show_portrait": false,
+      "auto_next": "check_dongfang"
+    },
+    {
+      "id": "battle_defeat",
+      "speaker": "旁白",
+      "text": "你寡不敌众，被恶徒们击倒在地...眼前一黑，失去了知觉。",
+      "show_portrait": false,
+      "game_over": true
+    },
+    {
+      "id": "check_dongfang",
+      "speaker": "谷月轩",
+      "text": "你怎么样？伤得重不重？",
+      "portrait": "assets/characters/guyuexuan.png",
+      "auto_next": "dongfang_weak"
+    },
+    {
+      "id": "dongfang_weak",
+      "speaker": "东方未明",
+      "text": "（虚弱）多...多谢大侠救命之恩...我...我叫东方未明...",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "auto_next": "dongfang_faint"
+    },
+    {
+      "id": "dongfang_faint",
+      "speaker": "旁白",
+      "text": "他话未说完便昏了过去。你探了探他的鼻息，呼吸微弱，伤势很重！必须立即处理！",
+      "show_portrait": false,
+      "choices": [
+        {
+          "text": "【施展内力】为他疗伤，用内力护住心脉",
+          "next_dialogue_id": "use_internal_power",
+          "conditions": {
+            "internal_power": 50
+          },
+          "effects": {
+            "relationship_dongfang": 10,
+            "internal_power": -30
+          }
+        },
+        {
+          "text": "【包扎伤口】先做简单的止血包扎",
+          "next_dialogue_id": "bandage_wounds",
+          "effects": {
+            "relationship_dongfang": 5
+          }
+        },
+        {
+          "text": "【带回逍遥谷】背起他快速返回逍遥谷求师父医治",
+          "next_dialogue_id": "carry_back",
+          "effects": {
+            "best_choice": true,
+            "relationship_dongfang": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_internal_power",
+      "speaker": "旁白",
+      "text": "你盘膝坐下，双掌贴在他背上，缓缓运气渡入内力。片刻之后，他的呼吸渐渐平稳下来。",
+      "show_portrait": false,
+      "auto_next": "after_first_aid"
+    },
+    {
+      "id": "bandage_wounds",
+      "speaker": "旁白",
+      "text": "你撕下衣襟，小心翼翼地为他包扎伤口。虽然只是简单处理，但至少暂时止住了血。",
+      "show_portrait": false,
+      "auto_next": "after_first_aid"
+    },
+    {
+      "id": "after_first_aid",
+      "speaker": "谷月轩",
+      "text": "（心想）他伤势太重，必须尽快送回逍遥谷，请师父救治才行！",
+      "portrait": "assets/characters/guyuexuan.png",
+      "auto_next": "carry_back"
+    },
+    {
+      "id": "carry_back",
+      "speaker": "旁白",
+      "text": "你小心翼翼地将东方未明背在背上，运起轻功，快速向逍遥谷赶去。",
+      "show_portrait": false,
+      "auto_next": "journey_back"
+    },
+    {
+      "id": "journey_back",
+      "speaker": "旁白",
+      "text": "归途中，你一边赶路，一边回想刚才的战斗。虽然击退了恶徒，但你也意识到，江湖险恶，自己的武功还需继续精进。",
+      "show_portrait": false,
+      "effects": {
+        "combat_experience": 20,
+        "martial_arts": 5
+      },
+      "auto_next": "arrive_valley"
+    },
+    {
+      "id": "arrive_valley",
+      "speaker": "旁白",
+      "text": "终于回到逍遥谷，你直奔师父的居所。",
+      "show_portrait": false,
+      "background": "assets/backgrounds/xiaoyao_valley.png",
+      "auto_next": "master_sees"
+    },
+    {
+      "id": "master_sees",
+      "speaker": "逍遥子",
+      "text": "月轩，这是怎么回事？你身上也挂了彩，这少年又是何人？",
+      "portrait": "assets/characters/master.png",
+      "auto_next": "explain_to_master"
+    },
+    {
+      "id": "explain_to_master",
+      "speaker": "谷月轩",
+      "text": "师父，弟子在杜康村遇到恶徒围攻此人，将其救下。那些恶徒自称陕北十三雁，弟子已将他们击退。但这位少侠伤势过重...",
+      "portrait": "assets/characters/guyuexuan.png",
+      "auto_next": "master_examines"
+    },
+    {
+      "id": "master_examines",
+      "speaker": "逍遥子",
+      "text": "（检查东方未明的伤势）嗯，伤得确实不轻，好在你及时送回，否则性命难保。你做得很好，这便是侠义之举。",
+      "portrait": "assets/characters/master.png",
+      "auto_next": "master_decision"
+    },
+    {
+      "id": "master_decision",
+      "speaker": "逍遥子",
+      "text": "你且先下去休息，为师会全力医治他。待他醒来，问清身份来历，若是正派人士，可留在谷中养伤。",
+      "portrait": "assets/characters/master.png",
+      "choices": [
+        {
+          "text": "多谢师父！弟子告退。",
+          "next_dialogue_id": "days_later",
+          "effects": {
+            "relationship_master": 5,
+            "time_pass": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "days_later",
+      "speaker": "旁白",
+      "text": "三天后，在师父的精心照料下，东方未明终于苏醒了。你闻讯赶来...",
+      "show_portrait": false,
+      "background": "assets/backgrounds/medical_room.png",
+      "auto_next": "dongfang_awakes"
+    },
+    {
+      "id": "dongfang_awakes",
+      "speaker": "东方未明",
+      "text": "（环顾四周）这里是...？我...我还活着？",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "auto_next": "yuexuan_explains"
+    },
+    {
+      "id": "yuexuan_explains",
+      "speaker": "谷月轩",
+      "text": "你醒了？这里是逍遥谷。那日你在杜康村被恶徒围攻，是我将你救回。我师父已为你医治好伤势。",
+      "portrait": "assets/characters/guyuexuan.png",
+      "auto_next": "dongfang_grateful"
+    },
+    {
+      "id": "dongfang_grateful",
+      "speaker": "东方未明",
+      "text": "逍遥谷...原来是逍遥派！在下东方未明，多谢大侠救命之恩！此恩此德，未明没齿难忘！",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "choices": [
+        {
+          "text": "不必客气，见义勇为乃我辈本分。",
+          "next_dialogue_id": "ask_background",
+          "effects": {
+            "relationship_dongfang": 5,
+            "humility": 5
+          }
+        },
+        {
+          "text": "你为何会遭那些恶徒围攻？",
+          "next_dialogue_id": "ask_background",
+          "effects": {
+            "relationship_dongfang": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask_background",
+      "speaker": "东方未明",
+      "text": "说来惭愧...在下初入江湖，不知深浅，得罪了陕北十三雁。他们在杜康村设伏，将我围困。若非谷大侠出手，在下恐怕已命丧黄泉...",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "auto_next": "master_arrives"
+    },
+    {
+      "id": "master_arrives",
+      "speaker": "逍遥子",
+      "text": "（走进来）月轩，看来你救的是个有志少年啊。东方小友，你既然初入江湖，不如在我逍遥谷养伤期间，也学些武艺防身？",
+      "portrait": "assets/characters/master.png",
+      "auto_next": "dongfang_excited"
+    },
+    {
+      "id": "dongfang_excited",
+      "speaker": "东方未明",
+      "text": "真的吗？晚辈求之不得！多谢前辈！",
+      "portrait": "assets/characters/dongfang_weiming.png",
+      "auto_next": "chapter_end"
+    },
+    {
+      "id": "chapter_end",
+      "speaker": "旁白",
+      "text": "就这样，东方未明暂时留在了逍遥谷。你也多了一个师弟...这次下山历练，不仅完成了师父交代的任务，还结识了新的伙伴。",
+      "show_portrait": false,
+      "effects": {
+        "quest_complete": "dukang_rescue",
+        "unlock_character": "dongfang_weiming",
+        "reputation": 10,
+        "chapter_complete": "dukang_rescue"
+      },
+      "choices": [
+        {
+          "text": "【完成章节】",
+          "next_dialogue_id": null
+        }
+      ]
+    }
+  ]
+}

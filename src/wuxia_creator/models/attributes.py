@@ -10,16 +10,18 @@ class Attributes:
     
     武侠养成游戏中的基础属性，包括五维（体质、灵力、悟性、魅力、福缘）
     以及二级属性（生命值、内力值等）
+    
+    所有属性值必须由配置文件提供，不使用默认值
     """
     
-    # 五维基础属性
-    constitution: int = 10  # 体质 - 影响生命值和防御
-    spirit: int = 10        # 灵力 - 影响内力和法术攻击
-    comprehension: int = 10 # 悟性 - 影响学习速度和技能效果
-    charm: int = 10         # 魅力 - 影响NPC好感度
-    fortune: int = 10       # 福缘 - 影响随机事件和掉落
+    # 五维基础属性 - 必须在配置中指定
+    constitution: int  # 体质 - 影响生命值和防御
+    spirit: int        # 灵力 - 影响内力和法术攻击
+    comprehension: int # 悟性 - 影响学习速度和技能效果
+    charm: int         # 魅力 - 影响NPC好感度
+    fortune: int       # 福缘 - 影响随机事件和掉落
     
-    # 二级属性（自动计算）
+    # 二级属性
     level: int = 1
     exp: int = 0
     
@@ -37,6 +39,47 @@ class Attributes:
         if self.mp == -1:
             self.mp = self.max_mp
     
+    def get_attr(self, key: str, default: Any = None) -> Any:
+        """
+        获取属性值，支持核心属性和自定义属性
+        
+        Args:
+            key: 属性名
+            default: 默认值
+            
+        Returns:
+            属性值，如果不存在则返回default
+        """
+        # 特殊处理计算属性，避免递归
+        if key == 'max_hp':
+            return self.constitution * 10 + self.level * 5
+        elif key == 'max_mp':
+            return self.spirit * 8 + self.level * 3
+        elif key in ['attack', 'defense', 'attack_power']:
+            # 这些是存储在custom_attrs中的值
+            return self.custom_attrs.get(key, default)
+        
+        # 先检查是否是类的直接属性（排除custom_attrs和计算属性）
+        if hasattr(self, key) and key not in ['custom_attrs', 'max_hp', 'max_mp', 'attack', 'defense', 'attack_power']:
+            return getattr(self, key)
+        # 再检查custom_attrs
+        return self.custom_attrs.get(key, default)
+    
+    def set_attr(self, key: str, value: Any):
+        """
+        设置属性值
+        
+        Args:
+            key: 属性名
+            value: 属性值
+        """
+        # 如果是已定义的字段（非custom_attrs），直接设置
+        if hasattr(self, key) and key not in ['custom_attrs', 'max_hp', 'max_mp', 'attack', 'defense', 'attack_power']:
+            setattr(self, key, value)
+        else:
+            # 否则存入custom_attrs
+            self.custom_attrs[key] = value
+    
     @property
     def max_hp(self) -> int:
         """最大生命值 = 体质 * 10 + 等级 * 5"""
@@ -47,21 +90,48 @@ class Attributes:
         """最大内力值 = 灵力 * 8 + 等级 * 3"""
         return self.spirit * 8 + self.level * 3
     
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "Attributes":
+        """从字典创建"""
+        # 移除计算属性
+        for key in ["max_hp", "max_mp", "attack", "attack_power", "defense"]:
+            data.pop(key, None)
+        
+        # 分离核心属性和自定义属性
+        core_fields = {'constitution', 'spirit', 'comprehension', 'charm', 'fortune', 
+                      'level', 'exp', 'hp', 'mp'}
+        
+        core_data = {}
+        custom_data = {}
+        
+        for key, value in data.items():
+            if key in core_fields:
+                core_data[key] = value
+            elif key != 'custom_attrs':  # 跳过custom_attrs本身
+                custom_data[key] = value
+        
+        # 如果有custom_attrs字段，合并进去
+        if 'custom_attrs' in data:
+            custom_data.update(data['custom_attrs'])
+        
+        attrs = cls(**core_data)
+        attrs.custom_attrs = custom_data
+        return attrs
+    
+    @property
+    def attack_power(self) -> int:
+        """攻击力（兼容旧API）"""
+        return self.custom_attrs.get('attack', 0)
+    
     @property
     def attack(self) -> int:
-        """攻击力基础值"""
-        return (self.spirit + self.constitution) // 2 + self.level
+        """攻击力"""
+        return self.custom_attrs.get('attack', 0)
     
     @property
     def defense(self) -> int:
         """防御力"""
-        return self.constitution // 2 + self.level // 2
-    
-    # 保持向后兼容
-    @property
-    def attack_power(self) -> int:
-        """攻击力（兼容旧API）"""
-        return self.attack
+        return self.custom_attrs.get('defense', 0)
     
     def to_dict(self) -> Dict[str, Any]:
         """转换为字典"""
@@ -82,18 +152,6 @@ class Attributes:
             "defense": self.defense,
             "custom_attrs": self.custom_attrs,
         }
-    
-    @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "Attributes":
-        """从字典创建"""
-        custom_attrs = data.pop("custom_attrs", {})
-        # 移除计算属性
-        for key in ["max_hp", "max_mp", "attack", "attack_power", "defense"]:
-            data.pop(key, None)
-        
-        attrs = cls(**data)
-        attrs.custom_attrs = custom_attrs
-        return attrs
     
     def __str__(self) -> str:
         return (

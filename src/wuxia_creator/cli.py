@@ -120,6 +120,7 @@ def cmd_run(args):
             config_data = json.load(f)
         
         config = GameConfig(**config_data)
+        config.spec_dir = str(game_path.absolute())  # 设置规格目录
         game = Game(config)
         
         # 加载角色
@@ -229,6 +230,132 @@ def cmd_run(args):
     return 0
 
 
+def load_env_file(env_path):
+    """加载.env文件到环境变量"""
+    import os
+    from pathlib import Path
+    
+    env_file = Path(env_path)
+    if not env_file.exists():
+        return False
+    
+    try:
+        with open(env_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                # 跳过空行和注释
+                if not line or line.startswith('#'):
+                    continue
+                
+                # 解析 KEY=VALUE 格式
+                if '=' in line:
+                    key, value = line.split('=', 1)
+                    key = key.strip()
+                    value = value.strip()
+                    # 只在环境变量中不存在时设置
+                    if key and not os.environ.get(key):
+                        os.environ[key] = value
+        return True
+    except Exception as e:
+        print(f"警告: 加载.env文件失败: {e}")
+        return False
+
+
+def cmd_generate_image(args):
+    """生成图片"""
+    try:
+        from openai import OpenAI
+        import base64
+    except ImportError:
+        print("错误: 缺少依赖库。请安装: pip install openai")
+        return 1
+    
+    import os
+    from pathlib import Path
+    
+    # 加载.env文件
+    if args.env:
+        env_path = Path(args.env)
+        if load_env_file(env_path):
+            print(f"[OK] 已加载配置文件: {env_path}")
+        else:
+            print(f"警告: 无法加载配置文件: {env_path}")
+    else:
+        # 尝试从项目根目录加载默认.env文件
+        default_env = Path.cwd() / '.env'
+        if default_env.exists():
+            if load_env_file(default_env):
+                print(f"[OK] 已加载默认配置: {default_env}")
+    
+    # 检查必需参数
+    if not args.prompt:
+        print("错误: 必须提供 --prompt 参数")
+        return 1
+    
+    # 获取配置参数（优先级：命令行 > 环境变量 > 默认值）
+    api_key = args.key or os.environ.get("AI_STUDIO_API_KEY")
+    api_url = args.url if args.url != 'https://aistudio.baidu.com/llm/lmapi/v3' else os.environ.get("AI_STUDIO_API_URL", args.url)
+    model = args.model if args.model != 'Stable-Diffusion-XL' else os.environ.get("AI_STUDIO_MODEL", args.model)
+    
+    if not api_key:
+        print("错误: 必须提供 --key 参数、设置 AI_STUDIO_API_KEY 环境变量或在.env文件中配置")
+        return 1
+    
+    # 初始化客户端
+    client = OpenAI(
+        api_key=api_key,
+        base_url=api_url,
+    )
+    
+    print(f"\n正在生成图片...")
+    print(f"  提示词: {args.prompt}")
+    print(f"  模型: {model}")
+    print(f"  API: {api_url}")
+    
+    try:
+        # 生成图片 (base64格式)
+        response = client.images.generate(
+            prompt=args.prompt,
+            model=model,
+            response_format="b64_json"
+        )
+        
+        # 保存图片
+        output_name = args.output or "generated_image.png"
+        
+        # 确保文件名以.png结尾
+        if not output_name.endswith('.png'):
+            output_name += '.png'
+        
+        # 保存第一张图片
+        if response.data and len(response.data) > 0:
+            with open(output_name, "wb") as f:
+                f.write(base64.b64decode(response.data[0].b64_json))
+            
+            print(f"\n[OK] 图片已保存: {output_name}")
+            
+            # 如果有多张图片，保存所有
+            if len(response.data) > 1:
+                base_name = output_name.rsplit('.', 1)[0]
+                for i, image in enumerate(response.data):
+                    if i == 0:
+                        continue  # 第一张已经保存
+                    filename = f"{base_name}_{i}.png"
+                    with open(filename, "wb") as f:
+                        f.write(base64.b64decode(image.b64_json))
+                    print(f"[OK] 图片已保存: {filename}")
+            
+            return 0
+        else:
+            print("错误: 未生成图片")
+            return 1
+            
+    except Exception as e:
+        print(f"\n错误: 生成图片失败")
+        print(f"  {type(e).__name__}: {e}")
+        return 1
+
+
 def cmd_validate(args):
     """验证游戏数据"""
     game_path = Path(args.path)
@@ -265,6 +392,12 @@ def main():
   
   # 验证游戏数据
   wuxia-creator validate my_game
+  
+  # 生成图片（使用.env配置）
+  wuxia-creator generate_image --prompt "一只白猫, 红帽子" --output cat.png
+  
+  # 生成图片（指定配置文件）
+  wuxia-creator generate_image --prompt "一只白猫" --env path/to/.env
 """
     )
     
@@ -288,6 +421,16 @@ def main():
     parser_validate = subparsers.add_parser('validate', help='验证游戏数据')
     parser_validate.add_argument('path', help='游戏项目目录')
     parser_validate.set_defaults(func=cmd_validate)
+    
+    # generate_image 命令
+    parser_genimg = subparsers.add_parser('generate_image', help='使用AI生成图片')
+    parser_genimg.add_argument('--prompt', required=True, help='图片描述提示词')
+    parser_genimg.add_argument('--output', '--outputname', dest='output', help='输出文件名（默认: generated_image.png）')
+    parser_genimg.add_argument('--env', help='配置文件路径（默认: 当前目录的.env文件）')
+    parser_genimg.add_argument('--key', help='AI Studio API Key')
+    parser_genimg.add_argument('--model', default='Stable-Diffusion-XL', help='使用的模型')
+    parser_genimg.add_argument('--url', default='https://aistudio.baidu.com/llm/lmapi/v3', help='API 服务地址')
+    parser_genimg.set_defaults(func=cmd_generate_image)
     
     args = parser.parse_args()
     

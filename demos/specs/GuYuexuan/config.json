@@ -1,9 +1,92 @@
 {
-  "title": "大师兄养成记",
+  "title": "谷月轩传",
   "version": "1.0.0",
   "author": "AI Generated",
   "description": "扮演《侠客风云传》中的大师兄，从普通弟子成长为一代宗师。",
   "start_event_id": "game_start",
   "opening_dialogue_id": "opening_story",
-  "main_scene": "integrated"
+  "main_scene": "integrated",
+  "assets": {
+    "base_path": "assets",
+    "backgrounds": {
+      "main_menu": "assets/backgrounds/main_menu.png",
+      "dialogue": "assets/backgrounds/dialogue_bg.png",
+      "cultivation": "assets/backgrounds/cultivation_bg.png"
+    }
+  },
+  "attribute_schema": {
+    "categories": [
+      {
+        "id": "basic_stats",
+        "name": "基本功",
+        "color": "#D4A574",
+        "attributes": [
+          {"key": "hp", "name": "气血", "display": "current/max"},
+          {"key": "mp", "name": "内力", "display": "current/max"},
+          {"key": "arm_strength", "name": "臂力", "display": "value"},
+          {"key": "leg_strength", "name": "腿功", "display": "value"},
+          {"key": "defense_skill", "name": "御功", "display": "value"},
+          {"key": "agility", "name": "轻功", "display": "value"},
+          {"key": "straight_power", "name": "直功", "display": "value"}
+        ]
+      },
+      {
+        "id": "martial_skills",
+        "name": "招式",
+        "color": "#D4A574",
+        "attributes": [
+          {"key": "boxing", "name": "拳掌", "display": "value"},
+          {"key": "claw", "name": "指爪", "display": "value"},
+          {"key": "sword", "name": "剑法", "display": "value"},
+          {"key": "blade", "name": "刀法", "display": "value"},
+          {"key": "special_weapon", "name": "奇门", "display": "value"},
+          {"key": "hidden_weapon", "name": "暗器", "display": "value"}
+        ]
+      },
+      {
+        "id": "arts",
+        "name": "技能",
+        "color": "#D4A574",
+        "attributes": [
+          {"key": "music", "name": "音律", "display": "value"},
+          {"key": "chess", "name": "棋艺", "display": "value"},
+          {"key": "painting", "name": "绘画", "display": "value"},
+          {"key": "calligraphy", "name": "书法", "display": "value"}
+        ]
+      },
+      {
+        "id": "crafts",
+        "name": "艺能",
+        "color": "#D4A574",
+        "attributes": [
+          {"key": "medicine", "name": "医理", "display": "value"},
+          {"key": "poison", "name": "毒术", "display": "value"},
+          {"key": "weaving", "name": "织艺", "display": "value"},
+          {"key": "wine", "name": "酒艺", "display": "value"},
+          {"key": "tea", "name": "茶艺", "display": "value"},
+          {"key": "flower", "name": "花艺", "display": "value"}
+        ]
+      },
+      {
+        "id": "combat",
+        "name": "实战",
+        "color": "#D4A574",
+        "attributes": [
+          {"key": "constitution", "name": "体质", "display": "value"},
+          {"key": "exp", "name": "经验", "display": "value"},
+          {"key": "morality", "name": "道德", "display": "value"},
+          {"key": "attack", "name": "攻击", "display": "value"},
+          {"key": "defense", "name": "防御", "display": "value"}
+        ]
+      }
+    ],
+    "value_colors": {
+      "thresholds": [
+        {"min": 100, "color": "#90EE90"},
+        {"min": 80, "color": "#FFD700"},
+        {"min": 1, "color": "#FFFFFF"},
+        {"min": 0, "color": "#808080"}
+      ]
+    }
+  }
 }

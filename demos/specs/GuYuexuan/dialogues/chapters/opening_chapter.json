@@ -7,24 +7,29 @@
       "id": "opening_story",
       "speaker": "旁白",
       "text": "逍遥谷,隐于深山之中的世外桃源。这里山清水秀,灵气充沛,是修习武学的绝佳之地。",
+      "show_portrait": false,
       "auto_next": "opening_story_2"
     },
     {
       "id": "opening_story_2",
       "speaker": "旁白",
       "text": "你名为谷月轩,是逍遥谷掌门逍遥子座下大弟子。虽资质平平,却凭借勤奋刻苦,得师父器重。",
+      "show_portrait": false,
       "auto_next": "opening_story_3"
     },
     {
       "id": "opening_story_3",
       "speaker": "旁白",
       "text": "今日清晨,你如往常般在练武场晨练。忽见师父逍遥子信步而来...",
+      "show_portrait": false,
       "auto_next": "opening_master_greeting"
     },
     {
       "id": "opening_master_greeting",
       "speaker": "逍遥子",
       "text": "月轩,为师观你晨练已久,拳法招式颇有进境。看来这些年的修炼没有白费啊。",
+      "portrait": "assets/characters/master.png",
+      "background": "assets/backgrounds/training_ground.png",
       "choices": [
         {
           "text": "多谢师父教诲,弟子不敢懈怠。",

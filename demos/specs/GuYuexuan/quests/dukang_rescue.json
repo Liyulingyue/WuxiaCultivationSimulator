@@ -1,0 +1,34 @@
+{
+  "id": "dukang_rescue",
+  "name": "杜康村除恶",
+  "description": "师父派遣你前往杜康村处理作乱的恶徒",
+  "objectives": [
+    "前往杜康村",
+    "处理作乱的恶徒",
+    "确保村民安全"
+  ],
+  "rewards": {
+    "exp": 100,
+    "reputation": 20,
+    "martial_arts": 10,
+    "money": 50
+  },
+  "status": "not_started",
+  "progress": {
+    "arrived_dukang": false,
+    "defeated_bandits": false,
+    "rescued_dongfang": false,
+    "returned_valley": false
+  },
+  "trigger_conditions": {
+    "min_day": 7,
+    "cultivation_count": 3,
+    "relationship_master": 10
+  },
+  "completion_conditions": {
+    "defeated_bandits": true,
+    "rescued_dongfang": true,
+    "returned_valley": true
+  }
+}
+

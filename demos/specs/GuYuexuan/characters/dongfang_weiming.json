@@ -1,0 +1,38 @@
+{
+  "id": "dongfang_weiming",
+  "name": "东方未明",
+  "description": "被谷月轩从陕北十三雁手中救下的少年，初入江湖，心怀侠义之志。",
+  "attributes": {
+    "constitution": 12,
+    "spirit": 10,
+    "comprehension": 15,
+    "charm": 8,
+    "fortune": 6,
+    "level": 1,
+    "exp": 0
+  },
+  "skills": ["基础拳法"],
+  "inventory": ["布衣", "木剑"],
+  "relationships": {
+    "guyuexuan": 10,
+    "master": 15
+  },
+  "custom_data": {
+    "title": "初入江湖的少年",
+    "portrait": "assets/characters/dongfang_weiming.png",
+    "sprite": "assets/sprites/dongfang_weiming.png",
+    "background": {
+      "origin": "不明",
+      "family": "不详",
+      "motivation": "行侠仗义，闯荡江湖",
+      "personality": "正直善良，略显鲁莽，心怀侠义"
+    },
+    "status": {
+      "current_location": "逍遥谷",
+      "is_player": false,
+      "is_companion": false,
+      "is_injured": false,
+      "can_fight": true
+    }
+  }
+}

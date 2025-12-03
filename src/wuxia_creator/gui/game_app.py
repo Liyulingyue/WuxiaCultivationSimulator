@@ -5,8 +5,10 @@ Main Pygame application class.
 import pygame
 import sys
 from typing import Dict, Optional, Type
+from pathlib import Path
 from ..core.game import Game
 from .scene import Scene
+from .asset_manager import AssetManager
 
 
 class GameApp:
@@ -57,6 +59,13 @@ class GameApp:
         
         # Game instance
         self.game = game
+        
+        # Asset manager
+        # Try to get base path from game config
+        asset_base_path = None
+        if hasattr(game, 'config') and hasattr(game.config, 'spec_dir'):
+            asset_base_path = game.config.spec_dir
+        self.asset_manager = AssetManager(base_path=asset_base_path)
         
         # Scene management
         self.scenes: Dict[str, Type[Scene]] = {}

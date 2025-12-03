@@ -129,13 +129,41 @@ python example_usage.py 1  # 文字模式完整游戏
 - **💾 数据持久化**: JSON格式的游戏数据保存/加载
 - **⌨️ CLI工具**: 命令行工具支持项目创建、运行、验证
 - **🐍 Python API**: 完整的编程接口，支持代码方式创建游戏
-- **🖼️ GUI界面**: 基于tkinter的图形界面（无需额外依赖）
-- **任务系统**: 任务状态管理、目标追踪、奖励系统
-- **事件系统**: 可扩展的事件管理器，支持多种事件类型
-- **游戏引擎**: 文本交互式游戏循环，支持修炼、探索等玩法
-- **数据持久化**: JSON格式的游戏数据保存/加载
-- **CLI工具**: 命令行工具支持项目创建、运行、验证
-- **Python API**: 完整的编程接口，支持代码方式创建游戏
+- **🖼️ 图片展示**: 支持角色立绘、背景图片等视觉元素
+- **🎨 AI图片生成**: 通过AI自动生成游戏资源（需API Key）
+
+### 🎨 AI图片生成功能
+
+使用百度AI Studio API生成游戏所需的图片资源：
+
+#### 配置（推荐使用 .env）
+
+```bash
+# 1. 复制配置文件
+cp .env.example .env
+
+# 2. 编辑 .env，填入你的 API Key
+# AI_STUDIO_API_KEY=your_api_key_here
+```
+
+#### 简化使用
+
+```bash
+# 生成角色立绘
+wuxia-creator generate_image \
+  --prompt "年轻男性武者，白色武服，全身立绘" \
+  --output player.png
+
+# 生成背景图片
+wuxia-creator generate_image \
+  --prompt "古代山门，云雾缭绕，横版游戏背景" \
+  --output background.png
+```
+
+> 📖 详细文档：
+> - [AI图片生成使用指南](docs/AI_IMAGE_GENERATION.md)
+> - [.env配置指南](docs/ENV_CONFIG_GUIDE.md)
+> - [图片展示系统](docs/IMAGE_SYSTEM.md)
 
 ### 🚧 计划中
 

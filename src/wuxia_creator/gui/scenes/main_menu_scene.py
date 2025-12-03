@@ -29,8 +29,8 @@ class MainMenuScene(Scene):
         """Create main menu UI elements."""
         # Title
         self.title_label = UILabel(
-            relative_rect=pygame.Rect(340, 100, 600, 80),
-            text=self.game.title if hasattr(self.game, 'title') else "武侠养成游戏",
+            relative_rect=pygame.Rect(340, 60, 600, 60),
+            text="系统菜单",
             manager=self.ui_manager
         )
         
@@ -39,7 +39,7 @@ class MainMenuScene(Scene):
         
         if player:
             player_info = (
-                f"<b>{player.name}</b><br>"
+                f"{player.name}<br>"
                 f"等级: {player.attributes.level} | "
                 f"生命: {player.attributes.hp}/{player.attributes.max_hp} | "
                 f"内力: {player.attributes.mp}/{player.attributes.max_mp}"
@@ -47,50 +47,66 @@ class MainMenuScene(Scene):
             
             self.player_info_box = pygame_gui.elements.UITextBox(
                 html_text=player_info,
-                relative_rect=pygame.Rect(340, 200, 600, 80),
+                relative_rect=pygame.Rect(340, 130, 600, 80),
                 manager=self.ui_manager
             )
         
-        # Menu buttons - 参考传统武侠游戏布局
+        # Menu buttons - Standard Game Options
         button_width = 300
-        button_height = 60
+        button_height = 50
         button_x = (self.game_app.window_width - button_width) // 2
-        start_y = 320
-        spacing = 75
+        start_y = 240
+        spacing = 60
         
+        # 1. Return to Game (was Character Attributes)
         self.character_button = UIButton(
             relative_rect=pygame.Rect(button_x, start_y, button_width, button_height),
-            text="【角色属性】",
+            text="【返回游戏】",
             manager=self.ui_manager
         )
         
-        self.dialogue_button = UIButton(
-            relative_rect=pygame.Rect(button_x, start_y + spacing, button_width, button_height),
-            text="【对话剧情】",
-            manager=self.ui_manager
-        )
-        
-        self.battle_button = UIButton(
-            relative_rect=pygame.Rect(button_x, start_y + spacing * 2, button_width, button_height),
-            text="【战斗演示】",
-            manager=self.ui_manager
-        )
-        
+        # 2. Inventory
         self.inventory_button = UIButton(
-            relative_rect=pygame.Rect(button_x, start_y + spacing * 3, button_width, button_height),
+            relative_rect=pygame.Rect(button_x, start_y + spacing, button_width, button_height),
             text="【物品背包】",
             manager=self.ui_manager
         )
         
+        # 3. Save Game
         self.save_button = UIButton(
-            relative_rect=pygame.Rect(button_x, start_y + spacing * 4, button_width, button_height),
+            relative_rect=pygame.Rect(button_x, start_y + spacing * 2, button_width, button_height),
             text="【保存游戏】",
             manager=self.ui_manager
         )
         
+        # 4. Return to Title
         self.quit_button = UIButton(
-            relative_rect=pygame.Rect(button_x, start_y + spacing * 5, button_width, button_height),
-            text="【返回主菜单】",
+            relative_rect=pygame.Rect(button_x, start_y + spacing * 3, button_width, button_height),
+            text="【返回标题】",
+            manager=self.ui_manager
+        )
+        
+        # Debug Section
+        debug_start_y = start_y + spacing * 4 + 20
+        
+        self.debug_label = UILabel(
+            relative_rect=pygame.Rect(button_x, debug_start_y, button_width, 30),
+            text="--- 开发测试功能 ---",
+            manager=self.ui_manager
+        )
+        
+        # Debug Buttons (Smaller)
+        debug_btn_width = 140
+        
+        self.dialogue_button = UIButton(
+            relative_rect=pygame.Rect(button_x, debug_start_y + 40, debug_btn_width, 40),
+            text="测试对话",
+            manager=self.ui_manager
+        )
+        
+        self.battle_button = UIButton(
+            relative_rect=pygame.Rect(button_x + 160, debug_start_y + 40, debug_btn_width, 40),
+            text="测试战斗",
             manager=self.ui_manager
         )
     
@@ -130,32 +146,11 @@ class MainMenuScene(Scene):
                 self.switch_scene('inventory', previous_scene='main')
             
             elif event.ui_element == self.save_button:
-                self._save_game()
+                self.switch_scene('load_game', mode='save')
             
             elif event.ui_element == self.quit_button:
                 # 返回启动菜单
                 self.switch_scene('start')
-    
-    def _save_game(self):
-        """保存游戏"""
-        from pathlib import Path
-        from datetime import datetime
-        
-        # 创建保存目录
-        save_dir = Path("saves")
-        save_dir.mkdir(exist_ok=True)
-        
-        # 生成保存文件名
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        player_name = self.game.player.name if hasattr(self.game, 'player') else "player"
-        save_file = save_dir / f"save_{player_name}_{timestamp}.json"
-        
-        try:
-            # 保存游戏
-            self.game.save_to_file(str(save_file))
-            print(f"[OK] 游戏已保存: {save_file.name}")
-        except Exception as e:
-            print(f"[ERROR] 保存失败: {e}")
     
     def update(self, time_delta: float) -> None:
         """Update scene logic."""

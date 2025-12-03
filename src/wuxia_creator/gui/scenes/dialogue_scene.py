@@ -29,6 +29,10 @@ class DialogueScene(Scene):
         self.current_dialogue: Optional[Dialogue] = None
         self.choice_buttons: List[UIButton] = []
         
+        # 图片资源
+        self.current_portrait: Optional[pygame.Surface] = None
+        self.current_background: Optional[pygame.Surface] = None
+        
         # UI Elements
         self._create_ui()
         
@@ -47,7 +51,7 @@ class DialogueScene(Scene):
         
         # Character name label
         self.name_box = UITextBox(
-            html_text="<b>角色名</b>",
+            html_text="角色名",
             relative_rect=pygame.Rect(70, 420, 200, 40),
             manager=self.ui_manager
         )
@@ -84,10 +88,16 @@ class DialogueScene(Scene):
         # Update character name (use speaker directly)
         character_name = self.current_dialogue.speaker
         
-        self.name_box.set_text(f"<b>{character_name}</b>")
+        self.name_box.set_text(character_name)
         
         # Update dialogue text
         self.text_box.set_text(self.current_dialogue.text)
+        
+        # 加载角色立绘
+        self._load_portrait()
+        
+        # 加载背景图片
+        self._load_background()
         
         # Clear existing choice buttons
         for button in self.choice_buttons:
@@ -151,6 +161,60 @@ class DialogueScene(Scene):
         for key, value in effects.items():
             print(f"应用效果: {key} = {value}")
     
+    def _load_portrait(self):
+        """加载角色立绘"""
+        if not self.current_dialogue:
+            return
+        
+        # 检查对话是否配置了不显示立绘
+        if self.current_dialogue.show_portrait is False:
+            self.current_portrait = None
+            return
+        
+        # 尝试从对话配置中获取立绘路径
+        portrait_path = self.current_dialogue.portrait
+        
+        # 如果没有指定，尝试从角色配置中获取
+        if not portrait_path:
+            speaker = self.current_dialogue.speaker
+            # 尝试从游戏中获取角色配置
+            character = None
+            if hasattr(self.game, 'characters') and speaker in self.game.characters:
+                character = self.game.characters[speaker]
+                if hasattr(character, 'custom_data') and isinstance(character.custom_data, dict):
+                    portrait_path = character.custom_data.get('portrait')
+        
+        # 加载立绘
+        self.current_portrait = self.game_app.asset_manager.load_image(
+            portrait_path,
+            size=(200, 280),
+            create_placeholder=True
+        )
+    
+    def _load_background(self):
+        """加载背景图片"""
+        if not self.current_dialogue:
+            return
+        
+        # 尝试从对话配置中获取背景路径
+        background_path = self.current_dialogue.background
+        
+        # 如果没有指定，尝试使用默认对话背景
+        if not background_path:
+            # 尝试从配置中获取
+            if hasattr(self.game, 'config'):
+                config_dict = self.game.config.__dict__ if hasattr(self.game.config, '__dict__') else {}
+                if 'assets' in config_dict and 'backgrounds' in config_dict['assets']:
+                    background_path = config_dict['assets']['backgrounds'].get('dialogue')
+        
+        # 加载背景（如果不存在不生成占位图）
+        if background_path:
+            self.current_background = self.game_app.asset_manager.load_image(
+                background_path,
+                size=(self.game_app.window_width, self.game_app.window_height),
+                create_placeholder=False
+            )
+    
     def _end_dialogue(self):
         """结束对话,返回主场景"""
         # 检查配置中的主场景
@@ -167,22 +231,21 @@ class DialogueScene(Scene):
     
     def render(self, screen: pygame.Surface) -> None:
         """Render the scene."""
-        # Draw background gradient
-        for y in range(self.game_app.window_height):
-            color_value = int(20 + (y / self.game_app.window_height) * 30)
-            pygame.draw.line(
-                screen,
-                (color_value, color_value, color_value + 10),
-                (0, y),
-                (self.game_app.window_width, y)
-            )
+        # 绘制背景
+        if self.current_background:
+            # 如果有背景图片，显示背景图片
+            screen.blit(self.current_background, (0, 0))
+        else:
+            # 绘制默认渐变背景
+            for y in range(self.game_app.window_height):
+                color_value = int(20 + (y / self.game_app.window_height) * 30)
+                pygame.draw.line(
+                    screen,
+                    (color_value, color_value, color_value + 10),
+                    (0, y),
+                    (self.game_app.window_width, y)
+                )
         
-        # Draw character portrait placeholder (if needed)
-        if self.current_dialogue:
-            # Draw a simple rectangle as character portrait placeholder
-            pygame.draw.rect(
-                screen,
-                (100, 100, 120),
-                pygame.Rect(150, 100, 200, 280),
-                border_radius=10
-            )
+        # 绘制角色立绘
+        if self.current_dialogue and self.current_portrait:
+            screen.blit(self.current_portrait, (150, 100))

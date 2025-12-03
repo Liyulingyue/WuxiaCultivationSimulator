@@ -22,13 +22,9 @@ class IntegratedCultivationScene(Scene):
         super().__init__(game_app)
         self.player = self.game.player if hasattr(self.game, 'player') else self.game.get_character("player")
         
-        # 游戏状态
-        self.game_year = 1
-        self.game_month = 1
-        self.game_day = 1
-        self.time_period = "清晨"
-        self.stamina = 100
-        self.energy = 100
+        # 背景图片
+        self.background_image = None
+        self._load_background()
         
         # 当前选中的活动分类
         self.active_category = None
@@ -36,6 +32,19 @@ class IntegratedCultivationScene(Scene):
         self.activity_buttons = []
         
         self._create_ui()
+    
+    def _load_background(self):
+        """加载背景图片"""
+        if hasattr(self.game, 'config'):
+            config_dict = self.game.config.__dict__ if hasattr(self.game.config, '__dict__') else {}
+            if 'assets' in config_dict and 'backgrounds' in config_dict['assets']:
+                bg_path = config_dict['assets']['backgrounds'].get('cultivation')
+                if bg_path:
+                    self.background_image = self.game_app.asset_manager.load_image(
+                        bg_path,
+                        size=(self.game_app.window_width, self.game_app.window_height),
+                        create_placeholder=False
+                    )
     
     def _create_ui(self):
         """创建UI元素"""
@@ -57,7 +66,7 @@ class IntegratedCultivationScene(Scene):
         )
         
         # 日期时间
-        date_text = f"第 {self.game_year} 年 {self.game_month} 月 {self.game_day} 日  {self.time_period}"
+        date_text = f"第 {self.game.game_year} 年 {self.game.game_month} 月 {self.game.game_day} 日  {self.game.time_period}"
         self.date_label = UILabel(
             relative_rect=pygame.Rect(20, 12, 280, 26),
             text=date_text,
@@ -69,7 +78,7 @@ class IntegratedCultivationScene(Scene):
         if self.player:
             self.name_label = UILabel(
                 relative_rect=pygame.Rect(320, 12, 150, 26),
-                text=f"<b>{self.player.name}</b>",
+                text=f"{self.player.name}",
                 manager=self.ui_manager,
                 container=self.top_panel
             )
@@ -84,7 +93,7 @@ class IntegratedCultivationScene(Scene):
         )
         self.stamina_value = UILabel(
             relative_rect=pygame.Rect(stamina_x + 60, 12, 90, 26),
-            text=f"{self.stamina}/100",
+            text=f"{self.game.stamina}/100",
             manager=self.ui_manager,
             container=self.top_panel
         )
@@ -99,7 +108,7 @@ class IntegratedCultivationScene(Scene):
         )
         self.energy_value = UILabel(
             relative_rect=pygame.Rect(energy_x + 60, 12, 90, 26),
-            text=f"{self.energy}/100",
+            text=f"{self.game.energy}/100",
             manager=self.ui_manager,
             container=self.top_panel
         )
@@ -125,7 +134,7 @@ class IntegratedCultivationScene(Scene):
         
         if self.player:
             # 角色名称和等级(更突出)
-            name_text = f"<b><font size=5>{self.player.name}</font></b>"
+            name_text = f"<font size=5>{self.player.name}</font>"
             self.name_label = UITextBox(
                 html_text=name_text,
                 relative_rect=pygame.Rect(10, 10, 260, 35),
@@ -151,80 +160,108 @@ class IntegratedCultivationScene(Scene):
             )
     
     def _generate_full_attribute_html(self):
-        """生成完整属性HTML - 包含所有类别"""
+        """根据配置生成属性HTML - 完全配置驱动"""
         if not self.player:
             return "<font face='simhei' size=3>无角色数据</font>"
         
         attrs = self.player.attributes
         html = "<font face='simhei' size=3>"
         
-        # 基本功
-        html += "<b><font color='#D4A574' size=4>═══ 基本功 ═══</font></b><br>"
-        html += self._attr_line("气血", f"{attrs.hp}/{attrs.max_hp}")
-        html += self._attr_line("内力", f"{attrs.mp}/{attrs.max_mp}")
-        html += self._attr_line("臂力", getattr(attrs, 'arm_strength', 100))
-        html += self._attr_line("腿功", getattr(attrs, 'leg_strength', 100))
-        html += self._attr_line("御功", getattr(attrs, 'defense', 100))
-        html += self._attr_line("轻功", getattr(attrs, 'agility', 100))
-        html += self._attr_line("直功", getattr(attrs, 'straight', 100))
-        html += "<br>"
+        # 从配置读取属性架构
+        schema = self._get_attribute_schema()
         
-        # 招式
-        html += "<b><font color='#D4A574' size=4>═══ 招式 ═══</font></b><br>"
-        html += self._attr_line("拳掌", getattr(attrs, 'boxing', 99))
-        html += self._attr_line("指爪", getattr(attrs, 'claw', 0))
-        html += self._attr_line("剑法", getattr(attrs, 'sword', 82))
-        html += self._attr_line("刀法", getattr(attrs, 'blade', 0))
-        html += self._attr_line("奇门", getattr(attrs, 'special', 0))
-        html += self._attr_line("暗器", getattr(attrs, 'hidden_weapon', 0))
-        html += "<br>"
-        
-        # 技能
-        html += "<b><font color='#D4A574' size=4>═══ 技能 ═══</font></b><br>"
-        html += self._attr_line("音律", getattr(attrs, 'music', 100))
-        html += self._attr_line("棋艺", getattr(attrs, 'chess', 100))
-        html += self._attr_line("绘画", getattr(attrs, 'painting', 100))
-        html += self._attr_line("书法", getattr(attrs, 'calligraphy', 100))
-        html += "<br>"
-        
-        # 艺能
-        html += "<b><font color='#D4A574' size=4>═══ 艺能 ═══</font></b><br>"
-        html += self._attr_line("医理", getattr(attrs, 'medicine', 74))
-        html += self._attr_line("毒术", getattr(attrs, 'poison', 100))
-        html += self._attr_line("织艺", getattr(attrs, 'weaving', 45))
-        html += self._attr_line("酒艺", getattr(attrs, 'wine', 100))
-        html += self._attr_line("茶艺", getattr(attrs, 'tea', 100))
-        html += self._attr_line("花艺", getattr(attrs, 'flower', 100))
-        html += "<br>"
-        
-        # 实战
-        html += "<b><font color='#D4A574' size=4>═══ 实战 ═══</font></b><br>"
-        html += self._attr_line("体质", getattr(attrs, 'constitution', 70))
-        html += self._attr_line("经验", getattr(attrs, 'exp', 427))
-        html += self._attr_line("道德", getattr(attrs, 'morality', 100))
-        html += self._attr_line("攻击", getattr(attrs, 'attack', 100))
-        html += self._attr_line("防御", getattr(attrs, 'defense', 100))
+        for category in schema.get('categories', []):
+            # 分类标题
+            color = category.get('color', '#D4A574')
+            name = category.get('name', '')
+            html += f"<font color='{color}' size=4>═══ {name} ═══</font><br>"
+            
+            # 分类下的属性
+            for attr_def in category.get('attributes', []):
+                key = attr_def['key']
+                display_name = attr_def['name']
+                display_type = attr_def.get('display', 'value')
+                
+                # 获取值
+                if display_type == 'current/max':
+                    current = attrs.get_attr(key, 0)
+                    max_key = f"max_{key}"
+                    max_val = attrs.get_attr(max_key, current)
+                    html += self._attr_line_simple(display_name, f"{current}/{max_val}")
+                else:
+                    value = attrs.get_attr(key, None)
+                    if value is not None:
+                        html += self._attr_line(display_name, value, schema.get('value_colors', {}))
+            
+            html += "<br>"
         
         html += "</font>"
         return html
     
-    def _attr_line(self, name, value):
-        """生成属性行"""
+    def _get_attribute_schema(self):
+        """获取属性架构配置"""
+        if hasattr(self.game, 'config') and hasattr(self.game.config, 'attribute_schema') and self.game.config.attribute_schema:
+            return self.game.config.attribute_schema
+        return self._get_default_schema()
+    
+    def _get_default_schema(self):
+        """默认的属性架构（向后兼容）"""
+        return {
+            'categories': [
+                {
+                    'name': '基础属性',
+                    'color': '#D4A574',
+                    'attributes': [
+                        {'key': 'hp', 'name': '生命', 'display': 'current/max'},
+                        {'key': 'mp', 'name': '内力', 'display': 'current/max'},
+                        {'key': 'constitution', 'name': '体质', 'display': 'value'},
+                        {'key': 'spirit', 'name': '灵力', 'display': 'value'},
+                        {'key': 'comprehension', 'name': '悟性', 'display': 'value'},
+                        {'key': 'charm', 'name': '魅力', 'display': 'value'},
+                        {'key': 'fortune', 'name': '福缘', 'display': 'value'},
+                    ]
+                }
+            ],
+            'value_colors': {
+                'thresholds': [
+                    {'min': 100, 'color': '#90EE90'},
+                    {'min': 80, 'color': '#FFD700'},
+                    {'min': 1, 'color': '#FFFFFF'},
+                    {'min': 0, 'color': '#808080'}
+                ]
+            }
+        }
+    
+    def _attr_line(self, name, value, color_config=None):
+        """生成属性行（带颜色配置）"""
         if isinstance(value, str):
             value_str = value
             color = "#FFFFFF"
         else:
             value_str = str(value)
-            if value >= 100:
-                color = "#90EE90"
-            elif value >= 80:
-                color = "#FFD700"
-            elif value > 0:
-                color = "#FFFFFF"
+            # 根据配置确定颜色
+            if color_config and 'thresholds' in color_config:
+                color = "#FFFFFF"  # 默认颜色
+                for threshold in color_config['thresholds']:
+                    if value >= threshold['min']:
+                        color = threshold['color']
+                        break
             else:
-                color = "#808080"
+                # 默认颜色逻辑
+                if value >= 100:
+                    color = "#90EE90"
+                elif value >= 80:
+                    color = "#FFD700"
+                elif value > 0:
+                    color = "#FFFFFF"
+                else:
+                    color = "#808080"
         
         return f"{name}: <font color='{color}'>{value_str}</font><br>"
+    
+    def _attr_line_simple(self, name, value_str):
+        """生成简单属性行（用于current/max显示）"""
+        return f"{name}: <font color='#FFFFFF'>{value_str}</font><br>"
     
     def _create_center_scene_area(self):
         """创建中央场景展示区域"""
@@ -240,7 +277,7 @@ class IntegratedCultivationScene(Scene):
         )
         
         # 场景提示文字 - 居中显示
-        hint_text = "<font face='simhei' size=5 color='#D4A574'><b>逍遥谷·练武场</b></font><br><br>"
+        hint_text = "<font face='simhei' size=5 color='#D4A574'>逍遥谷·练武场</font><br><br>"
         hint_text += "<font face='simhei' size=3 color='#E8DCC8'>"
         hint_text += "此区域用于展示场景画面:<br><br>"
         hint_text += "• 场景背景图片<br>"
@@ -274,7 +311,7 @@ class IntegratedCultivationScene(Scene):
         # 标题
         title_label = UILabel(
             relative_rect=pygame.Rect(10, 10, 220, 30),
-            text="<b>修行活动</b>",
+            text="修行活动",
             manager=self.ui_manager,
             container=self.category_panel
         )
@@ -295,7 +332,7 @@ class IntegratedCultivationScene(Scene):
         for idx, (cat_id, cat_name, color) in enumerate(categories):
             btn = UIButton(
                 relative_rect=pygame.Rect(10, start_y + idx * spacing, 220, btn_height),
-                text=f"<b>{cat_name}</b>",
+                text=f"{cat_name}",
                 manager=self.ui_manager,
                 container=self.category_panel
             )
@@ -361,14 +398,17 @@ class IntegratedCultivationScene(Scene):
         spacing = 50
         
         for idx, (act_id, act_name, cost) in enumerate(category_activities):
-            cost_text = f"恢复 {-cost}" if cost < 0 else f"消耗 {cost}"
+            cost_text = f"恢复{-cost}" if cost < 0 else f"消耗{cost}"
             btn = UIButton(
                 relative_rect=pygame.Rect(5, 5 + idx * spacing, 210, btn_height),
-                text=f"{act_name}<br><font size=2>{cost_text}</font>",
+                text=f"{act_name} ({cost_text})",
                 manager=self.ui_manager,
                 container=self.activity_detail_panel
             )
             btn.activity_id = act_id
+            btn.activity_name = act_name
+            btn.activity_cost = cost
+            self.activity_buttons.append(btn)
     def _create_bottom_controls(self):
         """创建底部控制按钮"""
         btn_y = self.game_app.window_height - 50
@@ -408,7 +448,7 @@ class IntegratedCultivationScene(Scene):
             
             # 保存游戏
             elif event.ui_element == self.save_btn:
-                self._save_game()
+                self.switch_scene('load_game', mode='save')
             
             # 分类按钮
             elif hasattr(event.ui_element, 'category_id'):
@@ -416,29 +456,33 @@ class IntegratedCultivationScene(Scene):
                 self.active_category = cat_id
                 self._show_category_activities(cat_id)
             
+            # 活动按钮
+            elif hasattr(event.ui_element, 'activity_id'):
+                self._do_activity(event.ui_element)
+            
     def _do_activity(self, button):
         """执行活动"""
         cost = button.activity_cost
         
         # 检查体力
-        if cost > 0 and self.stamina < cost:
+        if cost > 0 and self.game.stamina < cost:
             print(f"体力不足,无法进行{button.activity_name}")
             return
         
         # 消耗/恢复
         if cost < 0:
-            self.stamina = min(100, self.stamina - cost)
-            self.energy = min(100, self.energy - cost)
+            self.game.stamina = min(100, self.game.stamina - cost)
+            self.game.energy = min(100, self.game.energy - cost)
         else:
-            self.stamina -= cost
-        
-        # 更新UI
-        self.stamina_value.set_text(f"{self.stamina}/100")
-        self.energy_value.set_text(f"{self.energy}/100")
+            self.game.stamina -= cost
+            self.game.energy -= cost  # 精力也消耗
         
         # 提升属性并刷新左侧面板
         self._apply_activity_effects(button.activity_id)
         self._refresh_attribute_panel()
+        
+        # 推进时间
+        self._advance_time()
         
         print(f"[OK] 完成活动: {button.activity_name}")
     
@@ -467,8 +511,8 @@ class IntegratedCultivationScene(Scene):
         
         if activity_id in effects_map:
             attr_name, gain = effects_map[activity_id]
-            current = getattr(self.player.attributes, attr_name, 0)
-            setattr(self.player.attributes, attr_name, current + gain)
+            current = self.player.attributes.get_attr(attr_name, 0)
+            self.player.attributes.set_attr(attr_name, current + gain)
             print(f"  {attr_name} +{gain}")
     
     def _refresh_attribute_panel(self):
@@ -477,50 +521,32 @@ class IntegratedCultivationScene(Scene):
             attr_html = self._generate_full_attribute_html()
             self.attr_textbox.set_text(attr_html)
     
-    def _save_game(self):
-        """保存游戏"""
-        from pathlib import Path
-        from datetime import datetime
-        
-        save_dir = Path("saves")
-        save_dir.mkdir(exist_ok=True)
-        
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        player_name = self.player.name if self.player else "player"
-        save_file = save_dir / f"save_{player_name}_{timestamp}.json"
-        
-        try:
-            self.game.save_to_file(str(save_file))
-            print(f"[OK] 游戏已保存: {save_file.name}")
-        except Exception as e:
-            print(f"[ERROR] 保存失败: {e}")
-    
     def _advance_time(self):
         """推进时间"""
         periods = ["清晨", "上午", "午时", "下午", "傍晚", "夜晚"]
-        idx = periods.index(self.time_period)
+        idx = periods.index(self.game.time_period)
         
         if idx < len(periods) - 1:
-            self.time_period = periods[idx + 1]
+            self.game.time_period = periods[idx + 1]
         else:
-            self.time_period = "清晨"
-            self.game_day += 1
-            if self.game_day > 30:
-                self.game_day = 1
-                self.game_month += 1
-            if self.game_month > 12:
-                self.game_month = 1
-                self.game_year += 1
+            self.game.time_period = "清晨"
+            self.game.game_day += 1
+            if self.game.game_day > 30:
+                self.game.game_day = 1
+                self.game.game_month += 1
+            if self.game.game_month > 12:
+                self.game.game_month = 1
+                self.game.game_year += 1
             
             # 新一天恢复
-            self.stamina = 100
-            self.energy = 100
+            self.game.stamina = 100
+            self.game.energy = 100
         
         # 更新UI
-        date_text = f"第 {self.game_year} 年 {self.game_month} 月 {self.game_day} 日  {self.time_period}"
+        date_text = f"第 {self.game.game_year} 年 {self.game.game_month} 月 {self.game.game_day} 日  {self.game.time_period}"
         self.date_label.set_text(date_text)
-        self.stamina_value.set_text(f"{self.stamina}/100")
-        self.energy_value.set_text(f"{self.energy}/100")
+        self.stamina_value.set_text(f"{self.game.stamina}/100")
+        self.energy_value.set_text(f"{self.game.energy}/100")
     
     def update(self, time_delta: float) -> None:
         """更新逻辑"""
@@ -528,13 +554,17 @@ class IntegratedCultivationScene(Scene):
     
     def render(self, screen: pygame.Surface) -> None:
         """渲染场景"""
-        # 温暖的背景渐变
-        for y in range(self.game_app.window_height):
-            ratio = y / self.game_app.window_height
-            r = int(50 + ratio * 30)
-            g = int(38 + ratio * 22)
-            b = int(25 + ratio * 15)
-            pygame.draw.line(screen, (r, g, b), (0, y), (self.game_app.window_width, y))
+        # 绘制背景
+        if self.background_image:
+            screen.blit(self.background_image, (0, 0))
+        else:
+            # 温暖的背景渐变
+            for y in range(self.game_app.window_height):
+                ratio = y / self.game_app.window_height
+                r = int(50 + ratio * 30)
+                g = int(38 + ratio * 22)
+                b = int(25 + ratio * 15)
+                pygame.draw.line(screen, (r, g, b), (0, y), (self.game_app.window_width, y))
         
         # 装饰边框
         pygame.draw.rect(screen, (139, 115, 85), pygame.Rect(0, 0, self.game_app.window_width, 4))

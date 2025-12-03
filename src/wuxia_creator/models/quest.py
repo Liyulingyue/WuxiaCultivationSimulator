@@ -23,6 +23,8 @@ class Quest:
     rewards: Dict[str, Any] = field(default_factory=dict)  # 任务奖励
     status: QuestStatus = QuestStatus.NOT_STARTED
     progress: Dict[str, Any] = field(default_factory=dict)  # 任务进度
+    trigger_conditions: Dict[str, Any] = field(default_factory=dict)  # 触发条件
+    completion_conditions: Dict[str, Any] = field(default_factory=dict)  # 完成条件
     
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -33,6 +35,8 @@ class Quest:
             "rewards": self.rewards,
             "status": self.status.value,
             "progress": self.progress,
+            "trigger_conditions": self.trigger_conditions,
+            "completion_conditions": self.completion_conditions,
         }
     
     @classmethod

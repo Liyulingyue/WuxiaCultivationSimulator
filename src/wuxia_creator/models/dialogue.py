@@ -35,6 +35,11 @@ class Dialogue:
     auto_next: Optional[str] = None              # 自动跳转的下一个对话ID（无选项时）
     conditions: Dict[str, Any] = field(default_factory=dict)     # 触发条件
     effects: Dict[str, Any] = field(default_factory=dict)        # 对话触发的效果
+    portrait: Optional[str] = None               # 角色立绘路径
+    background: Optional[str] = None             # 背景图片路径
+    show_portrait: Optional[bool] = None         # 是否显示立绘（None表示自动）
+    trigger_battle: Optional[Dict[str, Any]] = None  # 战斗触发配置
+    game_over: Optional[bool] = None             # 是否游戏结束
     
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -45,6 +50,11 @@ class Dialogue:
             "auto_next": self.auto_next,
             "conditions": self.conditions,
             "effects": self.effects,
+            "portrait": self.portrait,
+            "background": self.background,
+            "show_portrait": self.show_portrait,
+            "trigger_battle": self.trigger_battle,
+            "game_over": self.game_over,
         }
     
     @classmethod
